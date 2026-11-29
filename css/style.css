@@ -2301,3 +2301,158 @@ img {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* =========================================
+   SOLUSI KLINIK — LOGO BRAND REFINEMENT
+   Hero, Service Cards & Floating Social
+========================================= */
+
+/* HERO FLOATING LOGO */
+
+.floating-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+}
+
+.floating-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* SERVICE CARD LOGO */
+
+.service-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 76px;
+}
+
+.service-card-icon img {
+  display: block;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-card-icon img {
+  transform: translateY(-3px);
+}
+
+/* FLOATING SOCIAL LOGO */
+
+.floating-social-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.floating-social-toggle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* HERO & SERVICE LOGO */
+
+.hero-logo,
+.service-logo {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+/* SOCIAL MEDIA DESCRIPTION */
+
+.ranking-card-description {
+  display: block;
+  padding: 0 16px 17px;
+  color: #aebdd0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ranking-card-footer {
+  margin-top: auto;
+}
+
+/* MOBILE REFINEMENT */
+
+@media (max-width: 768px) {
+  .floating-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .service-card-icon {
+    min-height: 66px;
+  }
+
+  .service-card-icon img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .ranking-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ranking-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ranking-card-description {
+    padding: 0 14px 15px;
+    font-size: 12px;
+  }
+
+  .floating-social-toggle img {
+    padding: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .service-logo {
+    width: 82px;
+    height: 82px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .social-content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-details {
+    min-width: 0;
+  }
+
+  .contact-detail a {
+    overflow-wrap: anywhere;
+  }
+}
