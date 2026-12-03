@@ -1916,16 +1916,21 @@ a:focus-visible {
 }
 
 
-/* FIX: Floating Social tidak tertutup watermark Netlify */
+
+/* Floating Social - Final Adjustment */
 .floating-social {
-    bottom: 100px !important;
+    bottom: 85px !important;
     right: 24px;
 }
 
-/* Penyesuaian untuk layar HP */
+.floating-social-toggle {
+    width: 64px;
+    height: 64px;
+}
+
 @media (max-width: 768px) {
     .floating-social {
-        bottom: 90px !important;
+        bottom: 75px !important;
         right: 18px;
     }
 }
