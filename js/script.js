@@ -1,7 +1,7 @@
 
 /* =========================================
    SOLUSI KLINIK — MAIN JAVASCRIPT
-   Complete Responsive Version
+   Responsive & Optimized Version
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function handleHeaderScroll() {
     if (!header) return;
-
     header.classList.toggle("scrolled", window.scrollY > 30);
   }
 
@@ -37,11 +36,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     menuToggle.classList.remove("active");
     navMenu.classList.remove("active");
-
     menuToggle.setAttribute("aria-expanded", "false");
   }
 
   if (menuToggle && navMenu) {
+
     menuToggle.setAttribute("aria-expanded", "false");
 
     menuToggle.addEventListener("click", () => {
@@ -81,19 +80,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const faqItems = document.querySelectorAll(".faq-item");
 
   faqItems.forEach(item => {
+
     const question = item.querySelector(".faq-question");
 
     if (!question) return;
 
     question.setAttribute(
       "aria-expanded",
-      item.classList.contains("active") ? "true" : "false"
+      String(item.classList.contains("active"))
     );
 
     question.addEventListener("click", () => {
+
       const wasActive = item.classList.contains("active");
 
       faqItems.forEach(otherItem => {
+
         otherItem.classList.remove("active");
 
         const otherQuestion =
@@ -102,13 +104,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (otherQuestion) {
           otherQuestion.setAttribute("aria-expanded", "false");
         }
+
       });
 
       if (!wasActive) {
         item.classList.add("active");
         question.setAttribute("aria-expanded", "true");
       }
+
     });
+
   });
 
 
@@ -116,11 +121,8 @@ document.addEventListener("DOMContentLoaded", () => {
      4. FLOATING SOCIAL MENU
   ===================================== */
 
-  const floatingSocial =
-    document.querySelector(".floating-social");
-
-  const socialToggle =
-    document.querySelector(".floating-social-toggle");
+  const floatingSocial = document.querySelector(".floating-social");
+  const socialToggle = document.querySelector(".floating-social-toggle");
 
   function closeSocialMenu() {
     if (!floatingSocial || !socialToggle) return;
@@ -130,13 +132,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (floatingSocial && socialToggle) {
+
     socialToggle.setAttribute("aria-expanded", "false");
 
-    socialToggle.addEventListener("click", () => {
+    socialToggle.addEventListener("click", event => {
+
+      event.stopPropagation();
+
       const isOpen = !floatingSocial.classList.contains("open");
 
       floatingSocial.classList.toggle("open", isOpen);
       socialToggle.setAttribute("aria-expanded", String(isOpen));
+
+    });
+
+    floatingSocial.querySelectorAll(".floating-social-item").forEach(link => {
+      link.addEventListener("click", closeSocialMenu);
     });
 
     document.addEventListener("click", event => {
@@ -150,6 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
         closeSocialMenu();
       }
     });
+
   }
 
 
@@ -157,20 +169,25 @@ document.addEventListener("DOMContentLoaded", () => {
      5. REVEAL ANIMATION
   ===================================== */
 
-  const revealElements =
-    document.querySelectorAll(".reveal");
+  const revealElements = document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
 
     const revealObserver = new IntersectionObserver(
       entries => {
+
         entries.forEach(entry => {
+
           if (entry.isIntersecting) {
+
             entry.target.classList.add("visible");
 
             revealObserver.unobserve(entry.target);
+
           }
+
         });
+
       },
       {
         threshold: 0.12,
@@ -191,232 +208,316 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =====================================
-     6. LANGUAGE TRANSLATION
-     Indonesian & English
-  ===================================== */
+  
+/* =====================================
+   6. COMPLETE LANGUAGE TRANSLATIONS
+===================================== */
 
-  const languageButtons =
-    document.querySelectorAll(".language-btn");
+const translations = {
+  id: {
+    navHome: "Beranda",
+    navAbout: "Tentang",
+    navServices: "Layanan",
+    navProcess: "Alur Kerja",
+    navSocial: "Media Sosial",
+    navFaq: "FAQ",
+    navContact: "Hubungi Kami",
 
-  const translations = {
+    heroLabel: "PARTNER PENDAMPINGAN PERIZINAN KLINIK",
+    heroTitle: "Membangun Klinik Lebih Mudah, Legalitas Lebih Terarah.",
+    heroDescription: "Kami hadir untuk membantu dokter dan pelaku usaha kesehatan dalam proses perizinan serta kelengkapan legalitas klinik dengan pendampingan yang terstruktur dan profesional.",
+    heroButton: "Konsultasi Sekarang",
+    heroSecondary: "Lihat Layanan",
+    heroNote: "Pendampingan dari awal sampai selesai.",
+    heroVisualCaption: "Your Partner in Clinic Licensing",
+    floatingTitle: "Solusi Klinik",
+    floatingDescription: "Professional Licensing Assistance",
 
-    id: {
-      navHome: "Beranda",
-      navAbout: "Tentang Kami",
-      navServices: "Layanan",
-      navProcess: "Proses",
-      navContent: "Konten",
-      navFaq: "FAQ",
-      navContact: "Kontak",
-      navConsult: "Konsultasi",
+    trustOne: "Pendampingan Terarah",
+    trustTwo: "Dokumen Lebih Terstruktur",
+    trustThree: "Komunikasi Profesional",
 
-      heroLabel: "PENDAMPINGAN PERIZINAN KESEHATAN",
-      heroTitle: "Bangun Praktik Kesehatan dengan Fondasi yang Tepat",
-      heroDescription: "Pendampingan profesional untuk membantu kebutuhan perizinan dan legalitas fasilitas kesehatan Anda.",
-      heroButton: "Konsultasi Sekarang",
-      heroSecondary: "Pelajari Layanan",
+    aboutLabel: "TENTANG KAMI",
+    aboutTitle: "Membantu Setiap Langkah Menuju Legalitas Klinik.",
+    aboutDescriptionOne: "Solusi Klinik merupakan layanan pendampingan yang membantu dokter dan pelaku usaha kesehatan dalam memenuhi kebutuhan administrasi, perizinan, dan legalitas fasilitas kesehatan.",
+    aboutDescriptionTwo: "Kami memahami bahwa proses perizinan membutuhkan ketelitian, pemahaman regulasi, serta kelengkapan dokumen. Karena itu, kami berupaya memberikan pendampingan yang rapi, komunikatif, dan sesuai kebutuhan setiap klien.",
+    founderLabel: "PENDIRI SOLUSI KLINIK",
 
-      aboutLabel: "TENTANG KAMI",
-      aboutTitle: "Mendampingi Langkah Anda di Dunia Kesehatan",
-      aboutDescription: "Solusi Klinik adalah layanan pendampingan profesional yang membantu dokter pemilik klinik dan pelaku usaha kesehatan dalam mengurus berbagai kebutuhan perizinan dan legalitas fasilitas kesehatan.",
+    expertiseMedicalTitle: "Pemahaman Kesehatan",
+    expertiseMedicalDescription: "Memahami kebutuhan administrasi dan operasional fasilitas kesehatan.",
+    expertiseLegalTitle: "Ketelitian Legalitas",
+    expertiseLegalDescription: "Memperhatikan kelengkapan dokumen dan kesesuaian proses administrasi.",
 
-      servicesLabel: "LAYANAN KAMI",
-      servicesTitle: "Pendampingan yang Tepat untuk Kebutuhan Anda",
-      servicesDescription: "Kami membantu proses administrasi dan legalitas fasilitas kesehatan melalui pendampingan yang terarah.",
+    servicesLabel: "LAYANAN KAMI",
+    servicesTitle: "Solusi untuk Kebutuhan Legalitas Klinik Anda",
+    servicesDescription: "Pendampingan untuk membantu kebutuhan administrasi dan perizinan fasilitas kesehatan Anda.",
 
-      processLabel: "ALUR PENDAMPINGAN",
-      processTitle: "Proses yang Terarah dan Transparan",
+    serviceOneTitle: "Izin Operasional Klinik",
+    serviceOneDescription: "Pendampingan dalam mempersiapkan kebutuhan dokumen dan proses administrasi izin operasional klinik.",
+    serviceTwoTitle: "SIP Tenaga Kesehatan",
+    serviceTwoDescription: "Bantuan dalam memahami dan mempersiapkan persyaratan administrasi Surat Izin Praktik tenaga kesehatan.",
+    serviceThreeTitle: "Legalitas Fasilitas Kesehatan",
+    serviceThreeDescription: "Pendampingan kebutuhan dokumen legalitas fasilitas pelayanan kesehatan.",
+    serviceFourTitle: "Kelengkapan Dokumen",
+    serviceFourDescription: "Membantu meninjau dan menyiapkan kelengkapan dokumen yang dibutuhkan dalam proses perizinan.",
+    serviceFiveTitle: "Konsultasi dan Pendampingan",
+    serviceFiveDescription: "Diskusi dan pendampingan untuk membantu memahami tahapan administrasi serta kebutuhan regulasi.",
 
-      commitmentLabel: "KOMITMEN KAMI",
-      commitmentTitle: "Setiap Proses Dimulai dengan Fondasi yang Tepat",
+    processLabel: "ALUR KERJA",
+    processTitle: "Proses yang Lebih Terarah.",
+    processDescription: "Setiap kebutuhan dimulai dengan komunikasi dan dilanjutkan melalui tahapan pendampingan yang jelas.",
+    processOneTitle: "Konsultasi",
+    processOneDescription: "Memahami kebutuhan dan kondisi fasilitas kesehatan Anda.",
+    processTwoTitle: "Pemeriksaan Dokumen",
+    processTwoDescription: "Mengidentifikasi dokumen dan persyaratan yang diperlukan.",
+    processThreeTitle: "Pendampingan",
+    processThreeDescription: "Mendampingi proses persiapan dan pengurusan administrasi.",
+    processFourTitle: "Tindak Lanjut",
+    processFourDescription: "Membantu memantau tindak lanjut sesuai tahapan dan ketentuan terkait.",
 
-      contentLabel: "KONTEN KAMI",
-      tiktokTitle: "TikTok",
-      instagramTitle: "Instagram",
+    commitmentLabel: "KOMITMEN KAMI",
+    commitmentTitle: "Ketelitian dalam Proses, Kejelasan dalam Pendampingan.",
+    commitmentDescription: "Kami mengutamakan komunikasi yang baik, persiapan dokumen yang terstruktur, dan pendampingan sesuai kebutuhan klien.",
+    commitmentButton: "Diskusikan Kebutuhan Anda",
 
-      faqLabel: "PERTANYAAN UMUM",
-      faqTitle: "Hal yang Sering Ditanyakan",
+    socialLabel: "KENALI KAMI LEBIH DEKAT",
+    socialTitle: "Ikuti Aktivitas Solusi Klinik.",
+    socialDescription: "Temukan informasi, edukasi, dan aktivitas kami melalui media sosial.",
 
-      contactLabel: "HUBUNGI KAMI",
-      contactTitle: "Mari Diskusikan Kebutuhan Perizinan Anda",
-      contactButton: "Hubungi Solusi Klinik",
+    socialCardOne: "Tahapan kerja Solusi Klinik gimana sih? Dari konsultasi sampai pendampingan proses perizinan, yuk kenali bagaimana kami membantu kebutuhan legalitas klinik Anda.",
+    socialCardTwo: "Mau tahu Solusi Klinik itu gimana? Sini, nonton videonya! Kami siap membantu kebutuhan perizinan dan legalitas klinik Anda.",
+    socialCardThree: "Mau lebih tahu tentang proses administrasi, ketelitian dokumen, dan pendampingan klien-klien kami? Yuk, kenali lebih dekat proses kerja Solusi Klinik.",
 
-      footerDescription: "Pendampingan perizinan dan legalitas fasilitas kesehatan di Bali."
-    },
+    socialVisitTikTok: "Kunjungi TikTok",
+    socialVisitInstagram: "Kunjungi Instagram",
 
-    en: {
-      navHome: "Home",
-      navAbout: "About Us",
-      navServices: "Services",
-      navProcess: "Process",
-      navContent: "Content",
-      navFaq: "FAQ",
-      navContact: "Contact",
-      navConsult: "Consultation",
+    faqTitle: "Pertanyaan yang Sering Diajukan.",
+    faqDescription: "Beberapa informasi yang mungkin ingin Anda ketahui sebelum memulai konsultasi.",
+    faqOneQuestion: "Apa itu Solusi Klinik?",
+    faqOneAnswer: "Solusi Klinik adalah layanan pendampingan untuk kebutuhan administrasi, perizinan, dan legalitas fasilitas kesehatan di Bali.",
+    faqTwoQuestion: "Layanan apa saja yang tersedia?",
+    faqTwoAnswer: "Layanan mencakup pendampingan izin operasional klinik, SIP tenaga kesehatan, kelengkapan dokumen, serta konsultasi klinik.",
+    faqThreeQuestion: "Apakah Solusi Klinik melayani seluruh Bali?",
+    faqThreeAnswer: "Kami melayani kebutuhan pendampingan untuk wilayah Bali. Silakan hubungi kami untuk mendiskusikan lokasi dan kebutuhan Anda.",
+    faqFourQuestion: "Bagaimana cara memulai konsultasi?",
+    faqFourAnswer: "Anda dapat menghubungi kami melalui WhatsApp untuk menyampaikan kebutuhan dan mendapatkan informasi mengenai tahapan selanjutnya.",
+    faqFiveQuestion: "Apakah perizinan pasti disetujui?",
+    faqFiveAnswer: "Keputusan penerbitan izin berada pada instansi pemerintah yang berwenang. Solusi Klinik membantu proses persiapan dan pendampingan sesuai ketentuan yang berlaku.",
 
-      heroLabel: "HEALTHCARE LICENSING ASSISTANCE",
-      heroTitle: "Build Your Healthcare Practice on the Right Foundation",
-      heroDescription: "Professional assistance for the licensing and legal requirements of your healthcare facility.",
-      heroButton: "Consult Now",
-      heroSecondary: "Explore Services",
+    contactLabel: "HUBUNGI KAMI",
+    contactTitle: "Mari Diskusikan Kebutuhan Klinik Anda.",
+    contactDescription: "Ceritakan kebutuhan perizinan dan legalitas fasilitas kesehatan Anda. Kami siap membantu memberikan informasi mengenai pendampingan yang tersedia.",
+    contactButton: "Hubungi melalui WhatsApp",
 
-      aboutLabel: "ABOUT US",
-      aboutTitle: "Supporting Your Journey in Healthcare",
-      aboutDescription: "Solusi Klinik is a professional assistance service that helps clinic-owning doctors and healthcare business operators manage licensing and legal requirements for healthcare facilities.",
+    footerText: "Pendampingan perizinan dan legalitas fasilitas kesehatan.",
+    backToTop: "Kembali ke atas ↑"
+  },
 
-      servicesLabel: "OUR SERVICES",
-      servicesTitle: "The Right Assistance for Your Needs",
-      servicesDescription: "We assist with administrative and legal processes for healthcare facilities through structured guidance.",
+  en: {
+    navHome: "Home",
+    navAbout: "About Us",
+    navServices: "Services",
+    navProcess: "Our Process",
+    navSocial: "Social Media",
+    navFaq: "FAQ",
+    navContact: "Contact Us",
 
-      processLabel: "OUR PROCESS",
-      processTitle: "A Structured and Transparent Process",
+    heroLabel: "CLINIC LICENSING ASSISTANCE PARTNER",
+    heroTitle: "Building a Clinic Made Easier, with Clearer Legal Guidance.",
+    heroDescription: "We help doctors and healthcare business owners with licensing processes and clinic legal requirements through structured and professional assistance.",
+    heroButton: "Consult Now",
+    heroSecondary: "Explore Services",
+    heroNote: "Assistance from beginning to completion.",
+    heroVisualCaption: "Your Partner in Clinic Licensing",
+    floatingTitle: "Solusi Klinik",
+    floatingDescription: "Professional Licensing Assistance",
 
-      commitmentLabel: "OUR COMMITMENT",
-      commitmentTitle: "Every Process Begins with the Right Foundation",
+    trustOne: "Guided Assistance",
+    trustTwo: "Well-Structured Documents",
+    trustThree: "Professional Communication",
 
-      contentLabel: "OUR CONTENT",
-      tiktokTitle: "TikTok",
-      instagramTitle: "Instagram",
+    aboutLabel: "ABOUT US",
+    aboutTitle: "Supporting Every Step Towards Clinic Legal Compliance.",
+    aboutDescriptionOne: "Solusi Klinik provides assistance to doctors and healthcare business owners in meeting the administrative, licensing, and legal requirements of healthcare facilities.",
+    aboutDescriptionTwo: "We understand that licensing requires accuracy, regulatory knowledge, and complete documentation. That is why we strive to provide organized, communicative assistance tailored to each client's needs.",
+    founderLabel: "FOUNDER OF SOLUSI KLINIK",
 
-      faqLabel: "FREQUENTLY ASKED QUESTIONS",
-      faqTitle: "Frequently Asked Questions",
+    expertiseMedicalTitle: "Healthcare Knowledge",
+    expertiseMedicalDescription: "Understanding the administrative and operational needs of healthcare facilities.",
+    expertiseLegalTitle: "Legal Accuracy",
+    expertiseLegalDescription: "Paying attention to document completeness and proper administrative procedures.",
 
-      contactLabel: "CONTACT US",
-      contactTitle: "Let's Discuss Your Licensing Needs",
-      contactButton: "Contact Solusi Klinik",
+    servicesLabel: "OUR SERVICES",
+    servicesTitle: "Solutions for Your Clinic's Legal Requirements",
+    servicesDescription: "Assistance with the administrative and licensing needs of your healthcare facility.",
 
-      footerDescription: "Healthcare facility licensing and legal assistance in Bali."
-    }
+    serviceOneTitle: "Clinic Operational License",
+    serviceOneDescription: "Assistance in preparing the required documents and administrative process for a clinic operational license.",
+    serviceTwoTitle: "Healthcare Professional Practice License",
+    serviceTwoDescription: "Assistance in understanding and preparing the administrative requirements for healthcare professionals' practice permits.",
+    serviceThreeTitle: "Healthcare Facility Legal Compliance",
+    serviceThreeDescription: "Assistance with legal documentation requirements for healthcare facilities.",
+    serviceFourTitle: "Document Preparation",
+    serviceFourDescription: "Helping review and prepare the documents required for the licensing process.",
+    serviceFiveTitle: "Consultation and Assistance",
+    serviceFiveDescription: "Discussion and guidance to help you understand administrative procedures and regulatory requirements.",
 
-  };
+    processLabel: "OUR PROCESS",
+    processTitle: "A More Structured Process.",
+    processDescription: "Every engagement begins with communication and continues through clear assistance stages.",
+    processOneTitle: "Consultation",
+    processOneDescription: "Understanding your needs and the condition of your healthcare facility.",
+    processTwoTitle: "Document Review",
+    processTwoDescription: "Identifying the required documents and applicable requirements.",
+    processThreeTitle: "Assistance",
+    processThreeDescription: "Supporting the preparation and administrative process.",
+    processFourTitle: "Follow-Up",
+    processFourDescription: "Helping monitor follow-up steps in accordance with relevant procedures and requirements.",
 
+    commitmentLabel: "OUR COMMITMENT",
+    commitmentTitle: "Accuracy in Every Process, Clarity in Every Step.",
+    commitmentDescription: "We prioritize good communication, organized document preparation, and assistance tailored to each client's needs.",
+    commitmentButton: "Discuss Your Needs",
 
-  /* =====================================
-     7. LANGUAGE SWITCHER
-  ===================================== */
+    socialLabel: "GET TO KNOW US",
+    socialTitle: "Follow Solusi Klinik's Activities.",
+    socialDescription: "Discover our information, educational content, and activities through social media.",
 
-  function changeLanguage(language) {
+    socialCardOne: "Curious about how Solusi Klinik works? From consultation to licensing assistance, discover how we support your clinic's legal requirements.",
+    socialCardTwo: "Want to know more about Solusi Klinik? Watch our video! We are ready to assist with your clinic licensing and legal requirements.",
+    socialCardThree: "Want to learn more about our administrative process, document accuracy, and client assistance? Get to know the way Solusi Klinik works.",
 
-    const selectedLanguage = translations[language];
+    socialVisitTikTok: "Visit TikTok",
+    socialVisitInstagram: "Visit Instagram",
 
-    if (!selectedLanguage) return;
+    faqTitle: "Frequently Asked Questions.",
+    faqDescription: "Here is some information you may want to know before starting a consultation.",
+    faqOneQuestion: "What is Solusi Klinik?",
+    faqOneAnswer: "Solusi Klinik provides assistance with administrative, licensing, and legal requirements for healthcare facilities in Bali.",
+    faqTwoQuestion: "What services are available?",
+    faqTwoAnswer: "Our services include clinic operational licensing assistance, healthcare professional practice permits, document preparation, and clinic consultations.",
+    faqThreeQuestion: "Does Solusi Klinik serve all of Bali?",
+    faqThreeAnswer: "We provide assistance throughout Bali. Please contact us to discuss your location and specific needs.",
+    faqFourQuestion: "How can I start a consultation?",
+    faqFourAnswer: "You can contact us through WhatsApp to explain your needs and receive information about the next steps.",
+    faqFiveQuestion: "Is license approval guaranteed?",
+    faqFiveAnswer: "Licensing decisions are made by the authorized government agencies. Solusi Klinik assists with preparation and guidance in accordance with applicable requirements.",
 
-    document.documentElement.lang = language;
+    contactLabel: "CONTACT US",
+    contactTitle: "Let's Discuss Your Clinic's Needs.",
+    contactDescription: "Tell us about your healthcare facility's licensing and legal requirements. We are ready to provide information about the assistance available.",
+    contactButton: "Contact Us via WhatsApp",
 
-    // Translate data-i18n elements
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-
-      const key = element.dataset.i18n;
-
-      if (selectedLanguage[key] !== undefined) {
-
-        // Preserve nested HTML such as spans and icons
-        const textNode = Array.from(element.childNodes).find(
-          node => node.nodeType === Node.TEXT_NODE &&
-          node.textContent.trim() !== ""
-        );
-
-        if (textNode) {
-          textNode.textContent = selectedLanguage[key];
-        } else {
-          element.textContent = selectedLanguage[key];
-        }
-
-      }
-
-    });
-
-
-    // Translate data-id and data-en elements
-    document.querySelectorAll("[data-id][data-en]").forEach(element => {
-
-      const translatedText = element.getAttribute(
-        language === "id" ? "data-id" : "data-en"
-      );
-
-      if (translatedText !== null) {
-        element.textContent = translatedText;
-      }
-
-    });
-
-
-    // Update all language buttons
-    languageButtons.forEach(button => {
-
-      const buttonLanguage =
-        button.dataset.language ||
-        button.dataset.lang ||
-        button.textContent.trim().toLowerCase();
-
-      const isActive = buttonLanguage === language;
-
-      button.classList.toggle("active", isActive);
-
-      button.setAttribute(
-        "aria-pressed",
-        String(isActive)
-      );
-
-    });
-
-
-    // Save selected language
-    try {
-
-      localStorage.setItem(
-        "solusiKlinikLanguage",
-        language
-      );
-
-    } catch (error) {
-
-      console.warn("Language preference could not be saved.");
-
-    }
-
+    footerText: "Healthcare facility licensing and legal assistance.",
+    backToTop: "Back to top ↑"
   }
+};
 
 
-  // Language button click events
-  languageButtons.forEach(button => {
+/* =====================================
+   7. LANGUAGE SWITCHER
+===================================== */
 
-    button.addEventListener("click", () => {
+const languageButtons = document.querySelectorAll(".language-btn");
 
-      const language =
-        button.dataset.language ||
-        button.dataset.lang ||
-        button.textContent.trim().toLowerCase();
+function applyLanguage(language) {
+  const dictionary = translations[language];
 
-      if (language === "id" || language === "en") {
-        changeLanguage(language);
-      }
+  if (!dictionary) return;
 
-    });
+  document.documentElement.lang = language;
 
+  // Translate all elements marked with data-i18n
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+
+    if (dictionary[key] !== undefined) {
+      element.textContent = dictionary[key];
+    }
   });
 
+  // Translate social media descriptions
+  const socialDescriptions = document.querySelectorAll(
+    ".ranking-card-description"
+  );
 
-  // Load saved language
-  let savedLanguage = "id";
+  const socialKeys = [
+    "socialCardOne",
+    "socialCardTwo",
+    "socialCardThree"
+  ];
 
+  socialDescriptions.forEach((element, index) => {
+    const key = socialKeys[index];
+
+    if (key && dictionary[key]) {
+      element.textContent = dictionary[key];
+    }
+  });
+
+  // Translate social card links
+  const socialLinks = document.querySelectorAll(".social-card-link");
+
+  socialLinks.forEach((link, index) => {
+    const label = index === 0
+      ? dictionary.socialVisitTikTok
+      : dictionary.socialVisitInstagram;
+
+    const arrow = link.querySelector("span");
+
+    // Keep the arrow icon intact
+    link.childNodes.forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+        node.textContent = label + " ";
+      }
+    });
+
+    if (!Array.from(link.childNodes).some(
+      node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+    )) {
+      link.insertBefore(document.createTextNode(label + " "), arrow);
+    }
+  });
+
+  // Update language button appearance
+  languageButtons.forEach(button => {
+    const active = button.dataset.lang === language;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  // Remember selected language
   try {
-
-    savedLanguage =
-      localStorage.getItem("solusiKlinikLanguage") || "id";
-
+    localStorage.setItem("solusiKlinikLanguage", language);
   } catch (error) {
-
-    savedLanguage = "id";
-
+    console.warn("Language preference could not be saved.");
   }
+}
 
-  if (!translations[savedLanguage]) {
-    savedLanguage = "id";
+
+// Language button events
+languageButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    applyLanguage(button.dataset.lang);
+  });
+});
+
+
+// Load saved language
+let currentLanguage = "id";
+
+try {
+  const savedLanguage = localStorage.getItem("solusiKlinikLanguage");
+
+  if (savedLanguage && translations[savedLanguage]) {
+    currentLanguage = savedLanguage;
   }
+} catch (error) {
+  currentLanguage = "id";
+}
 
-  changeLanguage(savedLanguage);
+applyLanguage(currentLanguage);
 
 
   /* =====================================
@@ -434,19 +535,25 @@ document.addEventListener("DOMContentLoaded", () => {
       let target;
 
       try {
+
         target = document.querySelector(targetId);
+
       } catch (error) {
+
         return;
+
       }
 
       if (!target) return;
 
       event.preventDefault();
 
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
       target.scrollIntoView({
-        behavior: window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches ? "auto" : "smooth",
+        behavior: prefersReducedMotion ? "auto" : "smooth",
         block: "start"
       });
 
@@ -459,11 +566,11 @@ document.addEventListener("DOMContentLoaded", () => {
      9. ACCESSIBILITY
   ===================================== */
 
-  // Close mobile navigation using Escape
   document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
       closeMobileMenu();
+      closeSocialMenu();
     }
 
   });
